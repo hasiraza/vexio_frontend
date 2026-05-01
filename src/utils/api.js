@@ -1,14 +1,23 @@
 import axios from 'axios';
 
+const API_URL =
+  process.env.REACT_APP_API_URL;
+  // ||
+  // 'http://localhost:5000/api'
+
 const api = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000/api',
+  baseURL: API_URL,
   timeout: 30000,
 });
 
 api.interceptors.response.use(
-  res => res.data,
-  err => {
-    const msg = err.response?.data?.error || err.message || 'An error occurred';
+  (res) => res.data,
+  (err) => {
+    const msg =
+      err.response?.data?.error ||
+      err.message ||
+      'An error occurred';
+
     return Promise.reject(new Error(msg));
   }
 );
@@ -67,11 +76,20 @@ export const dashboardApi = {
 };
 
 export const pdfApi = {
-  upload: (formData, onProgress) => api.post('/pdf/upload', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-    onUploadProgress: (e) => onProgress && onProgress(Math.round((e.loaded * 100) / e.total)),
-  }),
-  saveAnalysis: (data) => api.post('/pdf/save-analysis', data),
+  upload: (formData, onProgress) =>
+    api.post('/pdf/upload', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+      onUploadProgress: (e) =>
+        onProgress &&
+        onProgress(
+          Math.round((e.loaded * 100) / e.total)
+        ),
+    }),
+
+  saveAnalysis: (data) =>
+    api.post('/pdf/save-analysis', data),
 };
 
 export default api;
